@@ -1,0 +1,68 @@
+{
+  "deployment_id": "demo-003",
+  "resources": [
+    {
+      "id": "vm-aws-1",
+      "type": "compute.instance",
+      "provider": "aws",
+      "region": "eu-central-1",
+      "parameters": {
+        "os": "linux",
+        "disk_size_gb": 20
+      },
+      "metadata": {
+        "app": "example",
+        "tier": "web"
+      }
+    },
+    {
+      "id": "vm-gcp-1",
+      "type": "compute.instance",
+      "provider": "gcp",
+      "region": "europe-west3",
+      "parameters": {
+        "size": "small",
+        "os": "linux",
+        "disk_size_gb": 20
+      },
+      "metadata": {
+        "app": "example",
+        "tier": "web"
+      }
+    },
+    {
+      "id": "fw-aws-1",
+      "type": "network.firewall_rule",
+      "provider": "aws",
+      "parameters": {
+        "allow_ports": [80, 443],
+        "source": "0.0.0.0/0"
+      },
+      "metadata": {
+        "app": "example",
+        "tier": "web"
+      }
+    },
+    {
+      "id": "pg-db-aws",
+      "type": "database.sql_instance",
+      "provider": "aws",
+      "region": "eu-central-1",
+      "parameters": {
+        "engine": "postgres",
+        "engine_version": "14.9",
+        "size": "medium",
+        "storage_gb": 100,
+        "publicly_accessible": false,
+        "username": "skyadmin",
+        "password": "${secure_secret_ref_aws}"
+      },
+      "metadata": {
+        "app": "analytics",
+        "tier": "data"
+      }
+    }
+  ]
+}
+
+

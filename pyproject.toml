@@ -1,0 +1,14 @@
+[project]
+name = "skycontrol-automated-deployment"
+version = "0.1.0"
+description = "Prototype of a deployment orchestrator that generates Terraform configurations from abstract primitives."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic==2.12.5",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+

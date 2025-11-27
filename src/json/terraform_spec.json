@@ -1,0 +1,78 @@
+{
+  "deployment_id": "demo-003",
+  "modules": [
+    {
+      "name": "vm-aws-1",
+      "source": "terraform/aws/compute_instance",
+      "type": "compute.instance",
+      "provider": "aws",
+      "variables": {
+        "provider": "aws",
+        "metadata": {
+          "app": "example",
+          "tier": "web"
+        },
+        "region": "eu-central-1",
+        "size": "small",
+        "os": "linux",
+        "disk_size_gb": 20
+      }
+    },
+    {
+      "name": "vm-gcp-1",
+      "source": "terraform/gcp/compute_instance",
+      "type": "compute.instance",
+      "provider": "gcp",
+      "variables": {
+        "provider": "gcp",
+        "metadata": {
+          "app": "example",
+          "tier": "web"
+        },
+        "region": "europe-west3",
+        "size": "small",
+        "os": "linux",
+        "disk_size_gb": 20
+      }
+    },
+    {
+      "name": "fw-aws-1",
+      "source": "terraform/aws/network_firewall_rule",
+      "type": "network.firewall_rule",
+      "provider": "aws",
+      "variables": {
+        "provider": "aws",
+        "metadata": {
+          "app": "example",
+          "tier": "web"
+        },
+        "allow_ports": [
+          80,
+          443
+        ],
+        "source": "0.0.0.0/0"
+      }
+    },
+    {
+      "name": "pg-db-aws",
+      "source": "terraform/aws/database_sql_instance",
+      "type": "database.sql_instance",
+      "provider": "aws",
+      "variables": {
+        "provider": "aws",
+        "metadata": {
+          "app": "analytics",
+          "tier": "data"
+        },
+        "region": "eu-central-1",
+        "engine": "postgres",
+        "engine_version": "14.9",
+        "size": "medium",
+        "storage_gb": 100,
+        "publicly_accessible": false,
+        "username": "skyadmin",
+        "password": "${secure_secret_ref_aws}"
+      }
+    }
+  ]
+}
